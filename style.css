@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+  --navy-950: #0a0f1c;
+  --navy-900: #0e1526;
+  --navy-800: #16213b;
+  --ink: #11151c;
+  --paper: #eef1f6;
+  --paper-alt: #ffffff;
+  --paper-warm: #f8f4ef;
+  --muted: #5b6478;
+  --teal: #14b8a6;
+  --teal-deep: #0c8b7d;
+  --teal-soft: #e6f7f5;
+  --amber: #f2a93b;
+  --amber-soft: #fef3e2;
+  --violet-soft: #ede9fe;
+  --rose-soft: #fce8ef;
+
+  --font-display: "Sora", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--paper) 0%, #e8ecf2 100%);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+  font-family: var(--font-display);
+}
+
+a { color: var(--teal-deep); }
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Navbar (custom class fulfilling "background + text color" requirement)
+   ========================================================================== */
+.site-nav {
+  background-color: rgba(10, 15, 28, 0.85);
+  backdrop-filter: blur(8px);
+  color: #f5f6f9;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand-mark {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #ffffff !important;
+  letter-spacing: 0.01em;
+}
+.brand-dot { color: var(--amber); }
+
+.site-nav .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+}
+.site-nav .nav-link:hover { color: #ffffff; }
+
+.nav-resume-btn {
+  background-color: rgba(20, 184, 166, 0.2);
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  color: #ffffff !important;
+}
+.nav-resume-btn:hover {
+  background-color: var(--teal);
+  border-color: var(--teal);
+  color: var(--navy-950) !important;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  min-height: 92vh;
+  position: relative;
+  background: radial-gradient(circle at 50% 0%, var(--navy-800) 0%, var(--navy-950) 70%);
+  color: #ffffff;
+  overflow: hidden;
+  padding-top: 5rem;
+}
+
+/* Signature element: a faint data-grid backdrop nodding to the subject's world */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 35%, black 0%, transparent 75%);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero-name {
+  font-weight: 800;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  line-height: 1.05;
+}
+
+.hero-tagline {
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 400;
+}
+
+.divider-dot { color: var(--amber); }
+
+.btn-cta {
+  background-color: var(--teal);
+  border: none;
+  color: var(--navy-950);
+  font-weight: 600;
+  border-radius: 999px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.btn-cta:hover {
+  background-color: var(--amber);
+  color: var(--navy-950);
+  transform: translateY(-2px);
+}
+
+.btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  font-weight: 500;
+  color: #ffffff;
+}
+.btn-outline-light:hover {
+  background-color: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy-950);
+}
+
+/* ==========================================================================
+   Section scaffolding
+   ========================================================================== */
+.py-lg-6 { padding-top: 5rem; padding-bottom: 5rem; }
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  margin-bottom: 0.5rem;
+}
+
+.section-heading {
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+.section-about {
+  background-color: var(--teal-soft);
+  border-top: 1px solid rgba(20, 184, 166, 0.15);
+  border-bottom: 1px solid rgba(20, 184, 166, 0.15);
+  scroll-margin-top: 5rem;
+}
+.section-projects {
+  background-color: var(--paper-warm);
+}
+.section-contact {
+  background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-950) 100%);
+  color: #f5f6f9;
+}
+.section-contact .section-label { color: var(--teal); }
+.section-contact .about-text { color: rgba(255, 255, 255, 0.72); }
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+.about-row {
+  align-items: flex-start;
+}
+
+.profile-col {
+  padding-top: 1.25rem;
+}
+
+.profile-img {
+  border-radius: 50%;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border: 4px solid var(--paper-alt);
+  box-shadow: 0 18px 40px rgba(11, 18, 32, 0.18);
+}
+
+.about-text {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 38rem;
+}
+
+.skills-heading {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.skills-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.skill-category-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.skill-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.skill-list li::marker {
+  color: var(--teal-deep);
+}
+
+/* ==========================================================================
+   Projects
+   ========================================================================== */
+.project-card {
+  border: 1px solid rgba(11, 18, 32, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--paper-alt);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 32px rgba(11, 18, 32, 0.1);
+}
+.project-card .card-img-top {
+  height: 190px;
+  object-fit: cover;
+}
+.project-card .card-body { padding: 1.5rem; }
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.project-card .card-text {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.btn-learn-more {
+  align-self: flex-start;
+  background-color: var(--teal-soft);
+  border: 1.5px solid var(--teal-deep);
+  color: var(--teal-deep);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 1.25rem;
+}
+.btn-learn-more:hover {
+  background-color: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: #ffffff;
+}
+
+/* Distinct accent per project card button */
+.row.g-4 > .col-12:nth-child(1) .btn-learn-more {
+  background-color: var(--teal-soft);
+  border-color: var(--teal-deep);
+  color: var(--teal-deep);
+}
+.row.g-4 > .col-12:nth-child(1) .btn-learn-more:hover {
+  background-color: var(--teal-deep);
+  color: #ffffff;
+}
+
+.row.g-4 > .col-12:nth-child(2) .btn-learn-more {
+  background-color: var(--violet-soft);
+  border-color: #7c3aed;
+  color: #6d28d9;
+}
+.row.g-4 > .col-12:nth-child(2) .btn-learn-more:hover {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+.row.g-4 > .col-12:nth-child(3) .btn-learn-more {
+  background-color: var(--amber-soft);
+  border-color: var(--amber);
+  color: #b45309;
+}
+.row.g-4 > .col-12:nth-child(3) .btn-learn-more:hover {
+  background-color: var(--amber);
+  color: var(--navy-950);
+}
+
+.row.g-4 > .col-12:nth-child(4) .btn-learn-more {
+  background-color: var(--rose-soft);
+  border-color: #db2777;
+  color: #be185d;
+}
+.row.g-4 > .col-12:nth-child(4) .btn-learn-more:hover {
+  background-color: #db2777;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+.contact-form .form-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-form .form-control {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+}
+.contact-form .form-control::placeholder { color: rgba(255, 255, 255, 0.4); }
+.contact-form .form-control:focus {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 0.2rem rgba(20, 184, 166, 0.2);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--navy-900);
+  color: rgba(255, 255, 255, 0.65);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.footer-copy { font-size: 0.9rem; }
+
+.footer-social { display: flex; gap: 0.9rem; }
+.footer-icon {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1.1rem;
+  transition: color 0.15s ease;
+}
+.footer-icon:hover { color: var(--teal); }
+
+/* ==========================================================================
+   Responsive tweaks (custom, beyond Bootstrap's grid)
+   ========================================================================== */
+@media (min-width: 992px) {
+  .about-row {
+    align-items: flex-start;
+  }
+
+  .profile-col {
+    padding-top: 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero { min-height: 100vh; }
+  .profile-col { padding-top: 0; }
+  .profile-img { width: 170px; height: 170px; }
+  .py-lg-6 { padding-top: 3rem; padding-bottom: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
